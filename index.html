@@ -28,10 +28,11 @@
             })();
         </script>
 
+        <link rel="preload" as="image" href="images/plugins-playground-clip.webp" fetchpriority="high" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..600&family=Instrument+Sans:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Figtree:wght@350..600&family=JetBrains+Mono:wght@400&family=Michroma&display=swap"
             rel="stylesheet"
         />
         <link rel="stylesheet" href="styles.css" />
@@ -66,34 +67,38 @@
                     <circle cx="12" cy="12" r="4"></circle>
                     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
                 </symbol>
+                <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </symbol>
+                <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </symbol>
             </defs>
         </svg>
 
+        <!-- The chain: the name is the input, the four sections are the modules in signal order, the mode switch sits at the end. -->
         <nav class="nav" aria-label="Main">
             <div class="container nav-inner">
-                <a href="#home" class="wordmark">Chris Hyorok Lee</a>
-                <div class="nav-right">
-                    <ul class="nav-links">
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#publications">Publications</a></li>
-                        <li><a href="#tech-stack">Stack</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                    <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-                        <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-                        <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
-                    </button>
-                </div>
+                <a href="#home" class="wordmark" aria-label="Chris Hyorok Lee, back to the top">Chris Hyorok Lee</a>
+                <ul class="nav-links">
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#tech-stack">Stack</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                    <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                </button>
             </div>
         </nav>
 
-        <main>
-            <header class="hero" id="home">
-                <canvas class="sky" id="sky" aria-hidden="true"></canvas>
-                <div class="container">
-                    <div class="hero-grid">
-                        <div class="hero-text">
-                            <h1>Chris Hyorok Lee</h1>
+        <main id="main">
+            <div class="container">
+                <div class="rack">
+                    <header class="hero" id="home">
+                        <div class="module input">
+                            <h1><span>Chris</span> <span>Hyorok</span> <span>Lee</span></h1>
                             <p class="lead">
                                 Software engineer (MSCS, Columbia) with full
                                 stack development experience, building AI agents
@@ -102,432 +107,470 @@
                             </p>
                             <div class="hero-actions">
                                 <a href="#projects" class="btn btn--primary">View my work</a>
-                                <a href="#contact" class="btn">Get in touch</a>
-                                <div class="social">
-                                    <a class="icon-link" href="mailto:hl3838@columbia.edu" aria-label="Email">
-                                        <svg aria-hidden="true"><use href="#i-mail"></use></svg>
-                                    </a>
-                                    <a class="icon-link" href="https://www.linkedin.com/in/chris-hyorok-lee/" target="_blank" rel="noopener" aria-label="LinkedIn">
-                                        <svg aria-hidden="true"><use href="#i-linkedin"></use></svg>
-                                    </a>
-                                    <a class="icon-link" href="https://github.com/chrishyoroklee" target="_blank" rel="noopener" aria-label="GitHub">
-                                        <svg aria-hidden="true"><use href="#i-github"></use></svg>
-                                    </a>
-                                </div>
+                                <a href="#contact" class="btn btn--quiet">Get in touch</a>
+                            </div>
+                            <div class="social">
+                                <a class="icon-link" href="mailto:hl3838@columbia.edu" aria-label="Email">
+                                    <svg aria-hidden="true"><use href="#i-mail"></use></svg>
+                                </a>
+                                <a class="icon-link" href="https://www.linkedin.com/in/chris-hyorok-lee/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                                    <svg aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                                </a>
+                                <a class="icon-link" href="https://github.com/chrishyoroklee" target="_blank" rel="noopener" aria-label="GitHub">
+                                    <svg aria-hidden="true"><use href="#i-github"></use></svg>
+                                </a>
                             </div>
                         </div>
-                        <figure class="clip">
+
+                        <figure class="module clip" data-loop>
                             <video id="ppClip" autoplay muted loop playsinline preload="metadata" width="1440" height="900" poster="images/plugins-playground-clip.webp" aria-label="Plugins Playground: a distortion's drive and tone dials turning, then a four-effect rack opening">
                                 <source src="images/plugins-playground.webm" type="video/webm" />
                                 <source src="images/plugins-playground.mp4" type="video/mp4" />
                             </video>
                             <figcaption>
                                 <span><b>Plugins Playground</b>, recorded on the live site</span>
-                                <button class="btn clip-toggle" id="ppClipToggle" type="button" aria-pressed="false">Pause</button>
+                                <button class="btn btn--small clip-toggle" id="ppClipToggle" type="button" aria-pressed="false">Pause</button>
                             </figcaption>
                         </figure>
-                    </div>
-                </div>
-            </header>
+                    </header>
 
-            <section id="projects" class="reveal">
-                <div class="container">
-                    <div class="grid section-head">
-                        <h2>Selected work</h2>
-                    </div>
+                    <section id="projects" class="reveal" aria-labelledby="projects-head">
+                        <h2 class="rack-head" id="projects-head">Selected work</h2>
 
-                    <article class="grid case">
-                        <figure class="case-picture">
-                            <img src="images/plugins-playground-rack.webp" width="2110" height="1160" alt="The Shoegaze Wall rack in Plugins Playground, playing: distortion, chorus, delay and reverb in a row" loading="lazy" />
-                        </figure>
-                        <div class="case-body">
-                            <h3>Plugins Playground</h3>
-                            <p>
-                                A free, in-browser maker of audio effects and
-                                synths, now in beta. Pick a preset or build your
-                                own chain, hear it on a sample or your own audio,
-                                and download it as a VST3, CLAP or Audio Unit
-                                plugin, or as a Max for Live device. Python runs
-                                in the page through MaxPyLang to write each
-                                device, and a native C++ runtime plays it in any
-                                DAW. Ten short lessons teach how each effect
-                                works.
-                            </p>
-                            <ul class="tags">
-                                <li>TypeScript</li>
-                                <li>Web Audio</li>
-                                <li>Python</li>
-                                <li>Pyodide</li>
-                                <li>C++</li>
-                                <li>Firebase</li>
-                            </ul>
+                        <article class="module case unit" id="plugins-playground" data-name="Plugins Playground">
+                            <figure class="case-picture" data-slot="pp-rack" data-kind="product" data-alt="The Shoegaze Wall rack in Plugins Playground, four effects in a row">
+                                <img src="images/plugins-playground-rack.webp" width="2110" height="1160" alt="The Shoegaze Wall rack in Plugins Playground, playing: distortion, chorus, delay and reverb in a row" loading="lazy" />
+                            </figure>
+                            <div class="unit-name">
+                                <h3>Plugins Playground</h3>
+                                <ul class="tags">
+                                    <li>TypeScript</li>
+                                    <li>Web Audio</li>
+                                    <li>Python</li>
+                                    <li>Pyodide</li>
+                                    <li>C++</li>
+                                    <li>Firebase</li>
+                                </ul>
+                            </div>
+                            <div class="unit-body">
+                                <p>
+                                    A free, in-browser maker of audio effects and
+                                    synths, now in beta. Pick a preset or build your
+                                    own chain, hear it on a sample or your own audio,
+                                    and download it as a VST3, CLAP or Audio Unit
+                                    plugin, or as a Max for Live device. Python runs
+                                    in the page through MaxPyLang to write each
+                                    device, and a native C++ runtime plays it in any
+                                    DAW. Ten short lessons teach how each effect
+                                    works.
+                                </p>
+                            </div>
                             <div class="links">
                                 <a href="https://pluginsplayground.com/" class="text-link" target="_blank" rel="noopener">Try it</a>
                                 <a href="https://github.com/chrishyoroklee/plugin-playground" class="text-link" target="_blank" rel="noopener">View code</a>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <ul class="index">
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>Silhouet</h3>
-                                <ul class="tags">
-                                    <li>AI Agents</li>
-                                    <li>LLM</li>
-                                    <li>Full Stack</li>
-                                    <li>Fashion Tech</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    Previous role. Silhouet is a platform where
-                                    fashion brands build tech packs, connect
-                                    with factories, and track a product across
-                                    its entire lifecycle. I built the agent that
-                                    guides brands through their technical spec
-                                    and tech pack, giving design advice and
-                                    filling out domain-specific sections like
-                                    the Bill of Materials and sizing tables.
-                                </p>
-                                <div class="links">
-                                    <a href="https://silhouetapp.com/" class="text-link" target="_blank" rel="noopener">Visit site</a>
+                        <ul class="index">
+                            <li class="module unit" id="silhouet" data-name="Silhouet">
+                                <div class="unit-name">
+                                    <h3>Silhouet</h3>
+                                    <ul class="tags">
+                                        <li>AI Agents</li>
+                                        <li>LLM</li>
+                                        <li>Full Stack</li>
+                                        <li>Fashion Tech</li>
+                                    </ul>
                                 </div>
-                            </div>
-                            <figure class="row-picture">
-                                <img src="images/silhouet.png" alt="Silhouet product details editor" loading="lazy" />
-                            </figure>
-                        </li>
+                                <div class="unit-body">
+                                    <p>
+                                        Previous role. Silhouet is a platform where
+                                        fashion brands build tech packs, connect
+                                        with factories, and track a product across
+                                        its entire lifecycle. I built the agent that
+                                        guides brands through their technical spec
+                                        and tech pack, giving design advice and
+                                        filling out domain-specific sections like
+                                        the Bill of Materials and sizing tables.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://silhouetapp.com/" class="text-link" target="_blank" rel="noopener">Visit site</a>
+                                    </div>
+                                </div>
+                                <figure class="unit-picture" data-slot="silhouet" data-kind="product" data-alt="Silhouet product details editor">
+                                    <img src="images/silhouet.png" width="1260" height="830" alt="Silhouet product details editor" loading="lazy" />
+                                </figure>
+                            </li>
 
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>MaxPy Studio</h3>
-                                <ul class="tags">
-                                    <li>Python</li>
-                                    <li>LLM</li>
-                                    <li>Max MSP</li>
-                                    <li>DSL</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    A platform that generates Max for Live
-                                    audio plugins from plain text descriptions.
-                                    Its agent turns natural language into a
-                                    Python intermediate representation via the
-                                    open source MaxPyLang library, then compiles
-                                    it to Max MSP and Max for Live devices. It
-                                    reached 60+ users and led to a peer-reviewed
-                                    paper on how people work with intermediate
-                                    representations in LLM-assisted audio
-                                    programming.
+                            <li class="module unit unit--short" id="maxpylang" data-name="MaxPyLang">
+                                <div class="unit-name">
+                                    <h3>MaxPyLang <span class="role">Contributor</span></h3>
+                                    <ul class="tags">
+                                        <li>Python</li>
+                                        <li>Max MSP</li>
+                                        <li>Open Source</li>
+                                        <li>Code Generation</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        Open source Python package for
+                                        programmatically generating Max MSP patches,
+                                        and the intermediate representation that
+                                        MaxPy Studio compiles to. I contributed as
+                                        one of the core maintainers, adding
+                                        capability that makes the library easier for
+                                        LLM agents to understand and generate
+                                        against.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://github.com/Barnard-PL-Labs/MaxPyLang" class="text-link" target="_blank" rel="noopener">View code</a>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="module unit" id="vocalpro" data-name="VocalPro">
+                                <div class="unit-name">
+                                    <h3>VocalPro</h3>
+                                    <ul class="tags">
+                                        <li>Swift</li>
+                                        <li>SwiftUI</li>
+                                        <li>Firebase</li>
+                                        <li>Mobile</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        iOS app for vocal training with over 3,000
+                                        users globally. It includes customizable
+                                        vocal exercises and vocal warmups with full
+                                        control over pitch range and speed, and
+                                        features high-quality piano sounds, offering
+                                        a professional accompaniment experience from
+                                        your phone.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://apps.apple.com/app/vocalpro/id6756432451" class="text-link" target="_blank" rel="noopener">View app</a>
+                                    </div>
+                                </div>
+                                <figure class="unit-picture mark" data-slot="vocalpro" data-kind="product" data-alt="VocalPro home screen">
+                                    <img src="images/VocalPro-Home.png" width="1230" height="1230" alt="VocalPro home screen" loading="lazy" />
+                                </figure>
+                            </li>
+
+                            <li class="module unit" id="docproc" data-name="DocProc">
+                                <div class="unit-name">
+                                    <h3>DocProc</h3>
+                                    <ul class="tags">
+                                        <li>Java</li>
+                                        <li>Spring Boot</li>
+                                        <li>Claude API</li>
+                                        <li>PostgreSQL</li>
+                                        <li>React</li>
+                                        <li>TypeScript</li>
+                                        <li>Docker</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        Upload an invoice, receipt or purchase order
+                                        and Claude reads it: the vendor, number,
+                                        date, currency, total and each line item come
+                                        back as structured fields, are saved to
+                                        Postgres, and a small React page lets you
+                                        review and correct them. The Spring Boot API
+                                        is tested against a throwaway Postgres with
+                                        Testcontainers, with Claude mocked so the
+                                        tests cost nothing.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://github.com/chrishyoroklee/DocProc-document-processor" class="text-link" target="_blank" rel="noopener">View code</a>
+                                    </div>
+                                </div>
+                                <figure class="unit-picture top" data-slot="docproc" data-kind="product" data-alt="DocProc review page with the sample invoice">
+                                    <img src="images/docproc.webp" width="1630" height="1222" alt="DocProc review page with the sample invoice: vendor, number, date, total and line items" loading="lazy" />
+                                </figure>
+                            </li>
+
+                            <li class="module unit" id="maxpy-studio" data-name="MaxPy Studio">
+                                <div class="unit-name">
+                                    <h3>MaxPy Studio</h3>
+                                    <ul class="tags">
+                                        <li>Python</li>
+                                        <li>LLM</li>
+                                        <li>Max MSP</li>
+                                        <li>DSL</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        A platform that generates Max for Live
+                                        audio plugins from plain text descriptions.
+                                        Its agent turns natural language into a
+                                        Python intermediate representation via the
+                                        open source MaxPyLang library, then compiles
+                                        it to Max MSP and Max for Live devices. It
+                                        reached 60+ users and led to a peer-reviewed
+                                        paper on how people work with intermediate
+                                        representations in LLM-assisted audio
+                                        programming.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://www.maxpystudio.com/" class="text-link" target="_blank" rel="noopener">Visit site</a>
+                                        <a href="https://github.com/Barnard-PL-Labs/maxpy-studio" class="text-link" target="_blank" rel="noopener">View code</a>
+                                        <a href="https://ieeexplore.ieee.org/abstract/document/11772782" class="text-link" target="_blank" rel="noopener">Read paper</a>
+                                    </div>
+                                </div>
+                                <figure class="unit-picture top" data-slot="maxpy-studio" data-kind="product" data-alt="MaxPy Studio plugin template picker">
+                                    <img src="images/maxpy-studio.png" width="1410" height="1362" alt="MaxPy Studio plugin template picker" loading="lazy" />
+                                </figure>
+                            </li>
+
+                            <li class="module unit" id="lyra" data-name="Lyra">
+                                <div class="unit-name">
+                                    <h3>Lyra <span class="role">AI Therapy Companion</span></h3>
+                                    <ul class="tags">
+                                        <li>Electron</li>
+                                        <li>React</li>
+                                        <li>TypeScript</li>
+                                        <li>Node.js</li>
+                                        <li>Python</li>
+                                        <li>Local LLM</li>
+                                        <li>llama-cpp</li>
+                                        <li>On-Device AI</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        A privacy-first AI therapy companion that
+                                        runs entirely on-device with no cloud APIs,
+                                        combining real-time speech recognition, a
+                                        local large language model, and natural
+                                        text-to-speech for supportive voice
+                                        conversations. Built for Snapdragon PCs, it
+                                        shows how a full ASR, LLM, and TTS pipeline
+                                        can be optimized for consumer hardware
+                                        without any user data leaving the machine.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://github.com/chrishyoroklee/conversational-therapy-companion" class="text-link" target="_blank" rel="noopener">View project</a>
+                                    </div>
+                                </div>
+                                <figure class="unit-picture" data-slot="lyra" data-kind="product" data-alt="Lyra AI therapy companion">
+                                    <img src="images/Lyra.png" width="1824" height="1590" alt="Lyra AI therapy companion" loading="lazy" />
+                                </figure>
+                            </li>
+
+                            <li class="module unit" id="sugameter" data-name="SugaMeter">
+                                <div class="unit-name">
+                                    <h3>SugaMeter</h3>
+                                    <ul class="tags">
+                                        <li>iOS</li>
+                                        <li>Swift</li>
+                                        <li>UI/UX</li>
+                                        <li>Gamification</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        iOS app focused on tracking added sugar and
+                                        making sure sugar level is not too high.
+                                        Built around a polished, gamified UI/UX that
+                                        turns logging into a daily habit through
+                                        streaks, progress feedback, and low-friction
+                                        entry.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://apps.apple.com/us/app/sugameter-daily-sugar-tracker/id6757822814" class="text-link" target="_blank" rel="noopener">View app</a>
+                                    </div>
+                                </div>
+                                <figure class="unit-picture mark" data-slot="sugameter" data-kind="product" data-alt="SugaMeter">
+                                    <img src="images/sugameter-logo.png" width="1024" height="1024" alt="SugaMeter" loading="lazy" />
+                                </figure>
+                            </li>
+
+                            <!-- Crimp Log (hidden)
+                            <li class="module unit" id="crimp-log" data-name="Crimp Log">
+                                <div class="unit-name">
+                                    <h3>Crimp Log</h3>
+                                    <ul class="tags">
+                                        <li>iOS</li>
+                                        <li>Swift</li>
+                                        <li>Analytics</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        Climbing Training tracking and analytics iOS app for boulderers and sport climbers.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://apps.apple.com/us/app/crimp-log-climbing-training/id6757508967" class="text-link" target="_blank" rel="noopener">View app</a>
+                                    </div>
+                                </div>
+                                <figure class="unit-picture mark" data-slot="crimp-log" data-kind="product" data-alt="Crimp Log">
+                                    <img src="images/crimp-logo.png" width="1024" height="1024" alt="Crimp Log" loading="lazy" />
+                                </figure>
+                            </li>
+                            -->
+
+                            <li class="module unit unit--short" id="sinebender" data-name="Sinebender">
+                                <div class="unit-name">
+                                    <h3>Sinebender</h3>
+                                    <ul class="tags">
+                                        <li>Web Audio API</li>
+                                        <li>JavaScript</li>
+                                        <li>Mobile</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        Interactive mobile musical instrument with
+                                        touch controls and gyroscopic pitch bending.
+                                        A web-based tool that transforms your phone
+                                        into a creative sound device.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://www.nstrmnt.co/sinebender.html" class="text-link" target="_blank" rel="noopener">Live demo</a>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="module unit unit--short" id="arduino-synth" data-name="9-Button Arduino Synth">
+                                <div class="unit-name">
+                                    <h3>9-Button Arduino Synth</h3>
+                                    <ul class="tags">
+                                        <li>Arduino</li>
+                                        <li>C++</li>
+                                        <li>Hardware</li>
+                                        <li>Sound Design</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        Hardware synthesizer with 9 buttons creating
+                                        unique sounds through different button
+                                        combinations. Built with Arduino and custom
+                                        C++ programming.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://github.com/chrishyoroklee/9ButtonArduino" class="text-link" target="_blank" rel="noopener">View code</a>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <!-- TSLL-tracker (hidden)
+                            <li class="module unit unit--short" id="tsll-tracker" data-name="TSLL-tracker">
+                                <div class="unit-name">
+                                    <h3>TSLL-tracker: TSLA Multi-Horizon Forecasts</h3>
+                                    <ul class="tags">
+                                        <li>Python</li>
+                                        <li>LightGBM</li>
+                                        <li>yfinance</li>
+                                        <li>CLI</li>
+                                    </ul>
+                                </div>
+                                <div class="unit-body">
+                                    <p>
+                                        LightGBM-based TSLA forecasting with engineered features, market context (SPY, VIX), quantile
+                                        intervals, and a daily runner for automated next-day and 5-day predictions. Includes the original
+                                        research MVP plus a modular pipeline with persistence, logging, and CLI runners.
+                                    </p>
+                                    <div class="links">
+                                        <a href="https://github.com/chrishyoroklee/the-oracle" class="text-link" target="_blank" rel="noopener">View code</a>
+                                    </div>
+                                </div>
+                            </li>
+                            -->
+                        </ul>
+                    </section>
+
+                    <section id="publications" class="reveal" aria-labelledby="publications-head">
+                        <h2 class="rack-head" id="publications-head">Publications</h2>
+                        <div class="module paper">
+                            <h3 class="paper-title">User Engagement with Intermediate Representations in LLM-Assisted Audio Programming</h3>
+                            <div class="paper-meta">
+                                <p class="paper-authors">
+                                    <strong>Chris Hyorok Lee</strong>, Miles Scharff,
+                                    Katie Wang, Mark Santolucito
                                 </p>
+                                <p class="venue">IEEE VL/HCC 2026</p>
                                 <div class="links">
-                                    <a href="https://www.maxpystudio.com/" class="text-link" target="_blank" rel="noopener">Visit site</a>
-                                    <a href="https://github.com/Barnard-PL-Labs/maxpy-studio" class="text-link" target="_blank" rel="noopener">View code</a>
                                     <a href="https://ieeexplore.ieee.org/abstract/document/11772782" class="text-link" target="_blank" rel="noopener">Read paper</a>
                                 </div>
                             </div>
-                            <figure class="row-picture top">
-                                <img src="images/maxpy-studio.png" alt="MaxPy Studio plugin template picker" loading="lazy" />
-                            </figure>
-                        </li>
+                        </div>
+                    </section>
 
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>MaxPyLang <span class="role">Contributor</span></h3>
-                                <ul class="tags">
-                                    <li>Python</li>
-                                    <li>Max MSP</li>
-                                    <li>Open Source</li>
-                                    <li>Code Generation</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    Open source Python package for
-                                    programmatically generating Max MSP patches,
-                                    and the intermediate representation that
-                                    MaxPy Studio compiles to. I contributed as
-                                    one of the core maintainers, adding
-                                    capability that makes the library easier for
-                                    LLM agents to understand and generate
-                                    against.
-                                </p>
-                                <div class="links">
-                                    <a href="https://github.com/Barnard-PL-Labs/MaxPyLang" class="text-link" target="_blank" rel="noopener">View code</a>
-                                </div>
-                            </div>
-                        </li>
+                    <section id="tech-stack" class="reveal" aria-labelledby="stack-head">
+                        <h2 class="rack-head" id="stack-head">Tech stack</h2>
+                        <div class="module mixer">
+                            <ul class="levels">
+                                <li class="level" style="--level: 0.9">
+                                    <span class="level-name">Python</span>
+                                    <svg class="dial chart" viewBox="0 0 100 100" aria-hidden="true"><path class="dial-track" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><path class="dial-value" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><line class="dial-pointer" x1="50" y1="50" x2="50" y2="22"></line></svg>
+                                    <button class="btn btn--small solo" type="button" aria-pressed="false" aria-controls="soloOut" data-match="Python">Solo<span class="visually-hidden"> Python</span></button>
+                                </li>
+                                <li class="level" style="--level: 0.85">
+                                    <span class="level-name">JavaScript / TypeScript</span>
+                                    <svg class="dial chart" viewBox="0 0 100 100" aria-hidden="true"><path class="dial-track" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><path class="dial-value" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><line class="dial-pointer" x1="50" y1="50" x2="50" y2="22"></line></svg>
+                                    <button class="btn btn--small solo" type="button" aria-pressed="false" aria-controls="soloOut" data-match="JavaScript|TypeScript">Solo<span class="visually-hidden"> JavaScript / TypeScript</span></button>
+                                </li>
+                                <li class="level" style="--level: 0.8">
+                                    <span class="level-name">HTML / CSS</span>
+                                    <svg class="dial chart" viewBox="0 0 100 100" aria-hidden="true"><path class="dial-track" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><path class="dial-value" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><line class="dial-pointer" x1="50" y1="50" x2="50" y2="22"></line></svg>
+                                    <button class="btn btn--small solo" type="button" aria-pressed="false" aria-controls="soloOut" data-match="HTML|CSS">Solo<span class="visually-hidden"> HTML / CSS</span></button>
+                                </li>
+                                <li class="level" style="--level: 0.45">
+                                    <span class="level-name">Swift</span>
+                                    <svg class="dial chart" viewBox="0 0 100 100" aria-hidden="true"><path class="dial-track" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><path class="dial-value" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><line class="dial-pointer" x1="50" y1="50" x2="50" y2="22"></line></svg>
+                                    <button class="btn btn--small solo" type="button" aria-pressed="false" aria-controls="soloOut" data-match="Swift|SwiftUI">Solo<span class="visually-hidden"> Swift</span></button>
+                                </li>
+                                <li class="level" style="--level: 0.2">
+                                    <span class="level-name">C / C++</span>
+                                    <svg class="dial chart" viewBox="0 0 100 100" aria-hidden="true"><path class="dial-track" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><path class="dial-value" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><line class="dial-pointer" x1="50" y1="50" x2="50" y2="22"></line></svg>
+                                    <button class="btn btn--small solo" type="button" aria-pressed="false" aria-controls="soloOut" data-match="C|C++">Solo<span class="visually-hidden"> C / C++</span></button>
+                                </li>
+                                <li class="level" style="--level: 0.12">
+                                    <span class="level-name">Java</span>
+                                    <svg class="dial chart" viewBox="0 0 100 100" aria-hidden="true"><path class="dial-track" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><path class="dial-value" pathLength="100" d="M21.72 78.28 A40 40 0 1 1 78.28 78.28"></path><line class="dial-pointer" x1="50" y1="50" x2="50" y2="22"></line></svg>
+                                    <button class="btn btn--small solo" type="button" aria-pressed="false" aria-controls="soloOut" data-match="Java">Solo<span class="visually-hidden"> Java</span></button>
+                                </li>
+                            </ul>
+                            <p class="solo-out" id="soloOut" aria-live="polite">Solo a language to list the projects above that use it.</p>
+                        </div>
+                    </section>
 
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>VocalPro</h3>
-                                <ul class="tags">
-                                    <li>Swift</li>
-                                    <li>SwiftUI</li>
-                                    <li>Firebase</li>
-                                    <li>Mobile</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    iOS app for vocal training with over 3,000
-                                    users globally. It includes customizable
-                                    vocal exercises and vocal warmups with full
-                                    control over pitch range and speed, and
-                                    features high-quality piano sounds, offering
-                                    a professional accompaniment experience from
-                                    your phone.
-                                </p>
-                                <div class="links">
-                                    <a href="https://apps.apple.com/app/vocalpro/id6756432451" class="text-link" target="_blank" rel="noopener">View app</a>
-                                </div>
-                            </div>
-                            <figure class="row-picture mark">
-                                <img src="images/VocalPro-Home.png" alt="VocalPro home screen" loading="lazy" />
-                            </figure>
-                        </li>
-
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>Lyra <span class="role">AI Therapy Companion</span></h3>
-                                <ul class="tags">
-                                    <li>Electron</li>
-                                    <li>React</li>
-                                    <li>TypeScript</li>
-                                    <li>Node.js</li>
-                                    <li>Python</li>
-                                    <li>Local LLM</li>
-                                    <li>llama-cpp</li>
-                                    <li>On-Device AI</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    A privacy-first AI therapy companion that
-                                    runs entirely on-device with no cloud APIs,
-                                    combining real-time speech recognition, a
-                                    local large language model, and natural
-                                    text-to-speech for supportive voice
-                                    conversations. Built for Snapdragon PCs, it
-                                    shows how a full ASR, LLM, and TTS pipeline
-                                    can be optimized for consumer hardware
-                                    without any user data leaving the machine.
-                                </p>
-                                <div class="links">
-                                    <a href="https://github.com/chrishyoroklee/conversational-therapy-companion" class="text-link" target="_blank" rel="noopener">View project</a>
-                                </div>
-                            </div>
-                            <figure class="row-picture">
-                                <img src="images/Lyra.png" alt="Lyra AI therapy companion" loading="lazy" />
-                            </figure>
-                        </li>
-
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>SugaMeter</h3>
-                                <ul class="tags">
-                                    <li>iOS</li>
-                                    <li>Swift</li>
-                                    <li>UI/UX</li>
-                                    <li>Gamification</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    iOS app focused on tracking added sugar and
-                                    making sure sugar level is not too high.
-                                    Built around a polished, gamified UI/UX that
-                                    turns logging into a daily habit through
-                                    streaks, progress feedback, and low-friction
-                                    entry.
-                                </p>
-                                <div class="links">
-                                    <a href="https://apps.apple.com/us/app/sugameter-daily-sugar-tracker/id6757822814" class="text-link" target="_blank" rel="noopener">View app</a>
-                                </div>
-                            </div>
-                            <figure class="row-picture">
-                                <img src="images/sugameter-logo.png" alt="SugaMeter" loading="lazy" />
-                            </figure>
-                        </li>
-
-                        <!-- Crimp Log (hidden)
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>Crimp Log</h3>
-                                <ul class="tags">
-                                    <li>iOS</li>
-                                    <li>Swift</li>
-                                    <li>Analytics</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    Climbing Training tracking and analytics iOS app for boulderers and sport climbers.
-                                </p>
-                                <div class="links">
-                                    <a href="https://apps.apple.com/us/app/crimp-log-climbing-training/id6757508967" class="text-link" target="_blank" rel="noopener">View app</a>
-                                </div>
-                            </div>
-                            <figure class="row-picture">
-                                <img src="images/crimp-logo.png" alt="Crimp Log" loading="lazy" />
-                            </figure>
-                        </li>
-                        -->
-
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>Sinebender</h3>
-                                <ul class="tags">
-                                    <li>Web Audio API</li>
-                                    <li>JavaScript</li>
-                                    <li>Mobile</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    Interactive mobile musical instrument with
-                                    touch controls and gyroscopic pitch bending.
-                                    A web-based tool that transforms your phone
-                                    into a creative sound device.
-                                </p>
-                                <div class="links">
-                                    <a href="https://www.nstrmnt.co/sinebender.html" class="text-link" target="_blank" rel="noopener">Live demo</a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>9-Button Arduino Synth</h3>
-                                <ul class="tags">
-                                    <li>Arduino</li>
-                                    <li>C++</li>
-                                    <li>Hardware</li>
-                                    <li>Sound Design</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    Hardware synthesizer with 9 buttons creating
-                                    unique sounds through different button
-                                    combinations. Built with Arduino and custom
-                                    C++ programming.
-                                </p>
-                                <div class="links">
-                                    <a href="https://github.com/chrishyoroklee/9ButtonArduino" class="text-link" target="_blank" rel="noopener">View code</a>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- TSLL-tracker (hidden)
-                        <li class="grid row">
-                            <div class="row-name">
-                                <h3>TSLL-tracker: TSLA Multi-Horizon Forecasts</h3>
-                                <ul class="tags">
-                                    <li>Python</li>
-                                    <li>LightGBM</li>
-                                    <li>yfinance</li>
-                                    <li>CLI</li>
-                                </ul>
-                            </div>
-                            <div class="row-body">
-                                <p>
-                                    LightGBM-based TSLA forecasting with engineered features, market context (SPY, VIX), quantile
-                                    intervals, and a daily runner for automated next-day and 5-day predictions. Includes the original
-                                    research MVP plus a modular pipeline with persistence, logging, and CLI runners.
-                                </p>
-                                <div class="links">
-                                    <a href="https://github.com/chrishyoroklee/the-oracle" class="text-link" target="_blank" rel="noopener">View code</a>
-                                </div>
-                            </div>
-                        </li>
-                        -->
-                    </ul>
-                </div>
-            </section>
-
-            <section id="publications" class="reveal">
-                <div class="container grid">
-                    <h2 class="paper-head">Publications</h2>
-                    <div class="paper">
-                        <a href="https://ieeexplore.ieee.org/abstract/document/11772782" class="paper-title" target="_blank" rel="noopener">
-                            User Engagement with Intermediate Representations in
-                            LLM-Assisted Audio Programming
-                        </a>
-                        <p class="paper-authors">
-                            <strong>Chris Hyorok Lee</strong>, Miles Scharff,
-                            Katie Wang, Mark Santolucito
-                        </p>
-                        <p class="venue">IEEE VL/HCC 2026</p>
-                    </div>
-                </div>
-            </section>
-
-            <section id="tech-stack" class="stack-band reveal">
-                <div class="container grid">
-                    <h2 class="section-head">Tech stack</h2>
-                    <ul class="levels">
-                        <li class="level" style="--level: 0.9">
-                            <span class="level-name">Python</span>
-                            <span class="slot"><i></i></span>
-                            <span class="level-figure">90%</span>
-                        </li>
-                        <li class="level" style="--level: 0.85">
-                            <span class="level-name">JavaScript / TypeScript</span>
-                            <span class="slot"><i></i></span>
-                            <span class="level-figure">85%</span>
-                        </li>
-                        <li class="level" style="--level: 0.8">
-                            <span class="level-name">HTML / CSS</span>
-                            <span class="slot"><i></i></span>
-                            <span class="level-figure">80%</span>
-                        </li>
-                        <li class="level" style="--level: 0.45">
-                            <span class="level-name">Swift</span>
-                            <span class="slot"><i></i></span>
-                            <span class="level-figure">45%</span>
-                        </li>
-                        <li class="level" style="--level: 0.2">
-                            <span class="level-name">C / C++</span>
-                            <span class="slot"><i></i></span>
-                            <span class="level-figure">20%</span>
-                        </li>
-                        <li class="level" style="--level: 0.12">
-                            <span class="level-name">Java</span>
-                            <span class="slot"><i></i></span>
-                            <span class="level-figure">12%</span>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            <section id="contact" class="contact reveal">
-                <div class="container grid">
-                    <h2>Let’s connect.</h2>
-                    <div class="contact-body">
-                        <p>
-                            I’m always excited to collaborate on innovative
-                            projects in mobile and web.
-                        </p>
+                    <section id="contact" class="module stage reveal" aria-labelledby="contact-head">
+                        <div class="stage-say">
+                            <h2 id="contact-head">Let’s connect.</h2>
+                            <p>
+                                I’m always excited to collaborate on innovative
+                                projects in mobile and web.
+                            </p>
+                        </div>
                         <div class="reach">
-                            <a href="mailto:hl3838@columbia.edu">hl3838@columbia.edu</a>
-                            <a href="tel:+19175244328">(917) 524-4328</a>
+                            <a href="mailto:hl3838@columbia.edu">
+                                <svg aria-hidden="true"><use href="#i-mail"></use></svg>
+                                hl3838@columbia.edu
+                            </a>
+                            <a href="tel:+19175244328">
+                                <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+                                (917) 524-4328
+                            </a>
                         </div>
                         <div class="contact-links">
-                            <a href="https://www.linkedin.com/in/chris-hyorok-lee/" class="btn" target="_blank" rel="noopener">
+                            <a href="https://www.linkedin.com/in/chris-hyorok-lee/" class="btn btn--stage" target="_blank" rel="noopener">
                                 <svg aria-hidden="true"><use href="#i-linkedin"></use></svg>
                                 LinkedIn
                             </a>
-                            <a href="https://github.com/chrishyoroklee" class="btn" target="_blank" rel="noopener">
+                            <a href="https://github.com/chrishyoroklee" class="btn btn--stage" target="_blank" rel="noopener">
                                 <svg aria-hidden="true"><use href="#i-github"></use></svg>
                                 GitHub
                             </a>
                         </div>
-                    </div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </main>
 
         <footer class="footer">
@@ -563,11 +606,8 @@
             window.addEventListener("scroll", updateProgress, { passive: true });
             updateProgress();
 
-            // Reveal sections on scroll.
-            // threshold is a fraction of the target, so a section taller than 10x the
-            // viewport can never reach 0.1 and would stay hidden forever. On phones the
-            // projects list is one column and hits exactly that. Fire on first contact
-            // instead; rootMargin still holds the reveal until it is properly in view.
+            // Reveal sections on scroll. Fire on first contact (threshold 0), so a section
+            // taller than the viewport still shows; rootMargin holds it until it is in view.
             const reveals = document.querySelectorAll(".reveal");
             if ("IntersectionObserver" in window) {
                 const observer = new IntersectionObserver(
@@ -596,102 +636,78 @@
                 if (!video || !toggle) return;
                 const still = window.matchMedia("(prefers-reduced-motion: reduce)");
                 let held = still.matches; // paused by the visitor, or by their settings
+                let onScreen = true;
                 const show = () => {
                     toggle.textContent = held ? "Play" : "Pause";
                     toggle.setAttribute("aria-pressed", String(held));
                 };
-                const settle = (onScreen) => {
+                const settle = () => {
                     if (held || !onScreen) video.pause();
                     else video.play().catch(() => {});
                 };
                 if (held) video.removeAttribute("autoplay"), video.pause();
                 toggle.addEventListener("click", () => {
                     held = !held;
-                    settle(true);
+                    settle();
                     show();
                 });
                 if ("IntersectionObserver" in window) {
-                    new IntersectionObserver((e) => settle(e[0].isIntersecting)).observe(video);
+                    new IntersectionObserver((e) => {
+                        onScreen = e[0].isIntersecting;
+                        settle();
+                    }).observe(video);
                 }
                 show();
             })();
 
-            // The night over the hero: long soft lines drifting, and a far row of lit windows.
-            // Colours come from the tokens; one slow loop, paused off screen, still under reduced motion.
+            // Solo: press a channel's Solo and the page lists the projects whose tags carry that language.
             (function () {
-                const canvas = document.getElementById("sky");
-                if (!canvas || !canvas.getContext) return;
-                const ctx = canvas.getContext("2d");
-                const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-                const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-                let w = 0, h = 0, t = 0, frame = 0, onScreen = true, lines = [], lights = [];
-                let seed = 7;
-                const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-                const build = () => {
-                    seed = 7;
-                    lines = Array.from({ length: 7 }, (_, i) => ({
-                        y: 0.12 + i * 0.075 + rand() * 0.04,
-                        amp: 8 + rand() * 22,
-                        freq: 0.6 + rand() * 1.2,
-                        speed: 0.2 + rand() * 0.35,
-                        phase: rand() * 6.28,
-                        alpha: 0.05 + rand() * 0.1,
-                    }));
-                    const count = Math.round(w / 9);
-                    lights = Array.from({ length: count }, () => ({
-                        x: rand(),
-                        y: 0.9 + rand() * 0.06,
-                        size: rand() < 0.15 ? 2 : 1.2,
-                        phase: rand() * 6.28,
-                        on: rand() < 0.55,
-                    }));
-                };
-                const resize = () => {
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    const r = canvas.getBoundingClientRect();
-                    w = r.width; h = r.height;
-                    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                    build();
-                    draw();
-                };
-                const draw = () => {
-                    ctx.clearRect(0, 0, w, h);
-                    const line = token("--sky-line"), light = token("--sky-light");
-                    ctx.lineWidth = 1;
-                    ctx.strokeStyle = line;
-                    for (const l of lines) {
-                        ctx.globalAlpha = l.alpha;
-                        ctx.beginPath();
-                        for (let x = 0; x <= w; x += 12) {
-                            const u = x / w;
-                            const y = l.y * h + Math.sin(u * 6.28 * l.freq + l.phase + t * l.speed) * l.amp * Math.sin(u * 3.14);
-                            x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+                const out = document.getElementById("soloOut");
+                const solos = document.querySelectorAll(".solo");
+                if (!out || !solos.length) return;
+                const units = Array.from(document.querySelectorAll(".unit[data-name]")).map((u) => ({
+                    id: u.id,
+                    name: u.dataset.name,
+                    tags: Array.from(u.querySelectorAll(".tags li")).map((t) => t.textContent.trim()),
+                }));
+                const resting = out.textContent;
+                solos.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const on = btn.getAttribute("aria-pressed") !== "true";
+                        solos.forEach((b) => {
+                            b.setAttribute("aria-pressed", "false");
+                            b.closest(".level").classList.remove("is-soloed");
+                        });
+                        btn.closest(".mixer").classList.toggle("is-solo", on);
+                        if (!on) {
+                            out.textContent = resting;
+                            return;
                         }
-                        ctx.stroke();
-                    }
-                    ctx.fillStyle = light;
-                    for (const p of lights) {
-                        if (!p.on) continue;
-                        ctx.globalAlpha = 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(p.phase + t * 0.6));
-                        ctx.fillRect(p.x * w, p.y * h, p.size, p.size);
-                    }
-                    ctx.globalAlpha = 1;
-                };
-                const loop = () => {
-                    t += 0.01;
-                    draw();
-                    frame = onScreen && !still.matches ? requestAnimationFrame(loop) : 0;
-                };
-                const wake = () => { if (!frame && onScreen && !still.matches) frame = requestAnimationFrame(loop); };
-                resize();
-                window.addEventListener("resize", resize);
-                new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-                if ("IntersectionObserver" in window) {
-                    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; wake(); }).observe(canvas);
-                }
-                wake();
+                        btn.setAttribute("aria-pressed", "true");
+                        btn.closest(".level").classList.add("is-soloed");
+                        const wanted = btn.dataset.match.split("|");
+                        const hits = units.filter((u) => u.tags.some((t) => wanted.includes(t)));
+                        const label = btn.closest(".level").querySelector(".level-name").textContent;
+                        out.textContent = "";
+                        if (!hits.length) {
+                            out.textContent = label + " is not a tag on any project above.";
+                            return;
+                        }
+                        out.append(label + " runs in ");
+                        hits.forEach((u, i) => {
+                            const a = document.createElement("a");
+                            a.href = "#" + u.id;
+                            a.textContent = u.name;
+                            out.append(a);
+                            if (i < hits.length - 2) out.append(", ");
+                            else if (i === hits.length - 2) out.append(" and ");
+                        });
+                        out.append(".");
+                    });
+                });
             })();
         </script>
+        <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+        document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
     </body>
 </html>
